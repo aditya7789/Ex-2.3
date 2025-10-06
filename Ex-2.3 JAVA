@@ -1,0 +1,136 @@
+import java.util.*;
+import java.util.stream.*;
+
+class Employee {
+    int id;
+    String name;
+    double salary;
+
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public String toString() {
+        return id + " - " + name + " - " + salary;
+    }
+}
+
+class Student {
+    int id;
+    String name;
+    double marks;
+
+    Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    public String toString() {
+        return id + " - " + name + " - " + marks;
+    }
+}
+
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    public String toString() {
+        return id + " - " + name + " - " + price;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Choose an option:");
+        System.out.println("1. Sort Employees (Lambda Expressions)");
+        System.out.println("2. Filter and Sort Students (Streams)");
+        System.out.println("3. Product Stream Operations");
+        System.out.print("Enter choice: ");
+        int choice = sc.nextInt();
+
+        switch (choice) {
+            case 1:
+                sortEmployees();
+                break;
+            case 2:
+                filterStudents();
+                break;
+            case 3:
+                productStreamOps();
+                break;
+            default:
+                System.out.println("Invalid choice!");
+        }
+        sc.close();
+    }
+
+    // Part A
+    static void sortEmployees() {
+        List<Employee> employees = new ArrayList<>();
+        employees.add(new Employee(101, "Ravi", 50000));
+        employees.add(new Employee(103, "Amit", 45000));
+        employees.add(new Employee(102, "Neha", 60000));
+
+        System.out.println("\nSorted by Salary (Ascending):");
+        employees.sort((e1, e2) -> Double.compare(e1.salary, e2.salary));
+        employees.forEach(System.out::println);
+
+        System.out.println("\nSorted by Name:");
+        employees.sort((e1, e2) -> e1.name.compareTo(e2.name));
+        employees.forEach(System.out::println);
+    }
+
+    // Part B
+    static void filterStudents() {
+        List<Student> students = Arrays.asList(
+            new Student(1, "Aditya", 85),
+            new Student(2, "Rohan", 60),
+            new Student(3, "Priya", 92),
+            new Student(4, "Neha", 70)
+        );
+
+        System.out.println("\nStudents with marks > 70 sorted by name:");
+        students.stream()
+                .filter(s -> s.marks > 70)
+                .sorted(Comparator.comparing(s -> s.name))
+                .forEach(System.out::println);
+    }
+
+    // Part C
+    static void productStreamOps() {
+        List<Product> products = Arrays.asList(
+            new Product(1, "Laptop", 55000),
+            new Product(2, "Phone", 30000),
+            new Product(3, "Tablet", 25000),
+            new Product(4, "TV", 40000)
+        );
+
+        System.out.println("\nProducts with price > 30000:");
+        products.stream()
+                .filter(p -> p.price > 30000)
+                .forEach(System.out::println);
+
+        double avg = products.stream()
+                .mapToDouble(p -> p.price)
+                .average()
+                .orElse(0);
+        System.out.println("\nAverage Price: " + avg);
+
+        Product expensive = products.stream()
+                .max(Comparator.comparingDouble(p -> p.price))
+                .orElse(null);
+        System.out.println("\nMost Expensive Product: " + expensive);
+    }
+}
